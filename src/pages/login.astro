@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AuthForm from '../components/AuthForm';
+---
+
+<Layout title="Sign In | Cloudflare D1 Starter">
+	<main className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4">
+		<div className="w-full max-w-md">
+			<div className="mb-8 text-center">
+				<a href="/" className="text-2xl font-bold text-gray-900 hover:text-blue-600 transition-colors">
+					Cloudflare D1 Starter
+				</a>
+			</div>
+			<AuthForm client:load />
+		</div>
+	</main>
+</Layout>
