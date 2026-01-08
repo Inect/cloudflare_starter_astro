@@ -1,5 +1,7 @@
 import { createAuthClient } from "better-auth/client";
 
 export const authClient = createAuthClient({
-    baseURL: import.meta.env.BETTER_AUTH_URL || "http://localhost:4321", // Must be a full URL
+    // Use dynamic origin detection for production deployment
+    baseURL: import.meta.env.BETTER_AUTH_URL ||
+        (typeof window !== "undefined" ? window.location.origin : "http://localhost:4321"),
 });

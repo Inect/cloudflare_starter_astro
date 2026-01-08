@@ -9,9 +9,10 @@ CREATE TABLE user (
 	updatedAt INTEGER NOT NULL
 );
 
--- Session table
+-- Session table (NOTE: token column is required by better-auth!)
 CREATE TABLE session (
 	id TEXT NOT NULL PRIMARY KEY,
+	token TEXT NOT NULL UNIQUE,
 	expiresAt INTEGER NOT NULL,
 	ipAddress TEXT,
 	userAgent TEXT,

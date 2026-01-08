@@ -15,7 +15,7 @@ export default function AuthForm() {
             provider: "google",
             callbackURL: "/dashboard" // Redirect to dashboard after login
         });
-        if (error) setError(error.message);
+        if (error) setError(error.message || "An error occurred");
         setLoading(false);
     };
 
@@ -31,7 +31,7 @@ export default function AuthForm() {
                     password,
                     callbackURL: "/dashboard"
                 });
-                if (error) setError(error.message);
+                if (error) setError(error.message || "Sign in failed");
             } else {
                 const { error } = await authClient.signUp.email({
                     email,
@@ -39,7 +39,7 @@ export default function AuthForm() {
                     name,
                     callbackURL: "/dashboard"
                 });
-                if (error) setError(error.message);
+                if (error) setError(error.message || "Sign up failed");
             }
         } catch (err: any) {
             setError(err.message || "An error occurred");
